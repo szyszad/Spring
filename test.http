@@ -1,0 +1,73 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+### 1. Dodaj pierwszą lokalizację (POST)
+POST http://localhost:55664/api/locations
+Content-Type: application/json
+
+{
+  "city": "Szczecin",
+  "country": "PL"
+}
+
+### 2. Dodaj drugą lokalizację (POST)
+POST http://localhost:55664/api/locations
+Content-Type: application/json
+
+{
+  "city": "Berlin",
+  "country": "DE"
+}
+
+### 3. Dodaj pomiary pogodowe dla Szczecina (POST)
+POST http://localhost:55664/api/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-01",
+  "celsius": 5.5,
+  "location": "http://localhost:55664/api/locations/1"
+}
+
+### 4. Dodaj drugi pomiar pogodowy (POST)
+POST http://localhost:55664/api/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-05",
+  "celsius": 12.0,
+  "location": "http://localhost:55664/api/locations/1"
+}
+
+### 5. Pobierz wszystkie lokalizacje (GET)
+GET http://localhost:55664/api/locations
+
+### 6. Pełna aktualizacja lokalizacji (PUT)
+PUT http://localhost:55664/api/locations/2
+Content-Type: application/json
+
+{
+  "city": "Monachium",
+  "country": "DE"
+}
+
+### 7. Częściowa aktualizacja lokalizacji (PATCH)
+PATCH http://localhost:55664/api/locations/2
+Content-Type: application/json
+
+{
+  "city": "Hamburg"
+}
+
+### 8. Wyszukaj lokalizacje po kraju - stronicowane (GET search)
+GET http://localhost:55664/api/locations/search/findByCountry?country=PL&page=0&size=5
+
+### 9. Wyszukaj lokalizację po mieście (GET search)
+GET http://localhost:55664/api/locations/search/findByCity?city=Szczecin
+
+### 10. Wyszukaj pomiary po dacie i lokalizacji (GET search)
+GET http://localhost:55664/api/measurements/search/findByDateGreaterThanEqualAndLocation?date=2026-12-03&location=http://localhost:55664/api/locations/1&page=0&size=5
+
+### 11. Usuń lokalizację (DELETE)
+DELETE http://localhost:55664/api/locations/3
